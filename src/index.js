@@ -7,6 +7,8 @@ const openaiClient = new OpenAI({
 });
 
 const OPENAI_MODEL = "gpt-5-nano";
+// gpt-5-nano
+// gpt-5.1-codex-mini
 
 const sampleJsonInputUser = {
     "id": 1,
@@ -30,6 +32,14 @@ const sampleJsonInputProduct = {
     "name": "Laptop",
     "price": 999.99,
     "stock": 50
+};
+
+const sampleJsonInputProduct2 = {
+    "id": 102,
+    "name": "Smartphone",
+    "price": 499.99,
+    "stock": 100,
+    "description": "A high-end smartphone with a great camera"
 };
 
 async function getSqlTables(connection) {
@@ -87,6 +97,7 @@ async function generateExistingSqlQueryFromJson(jsonInput, tableName, connection
   * 数値は0
   * 文字列は空文字列
   * 日付は'1970-01-01'
+- 配列・連想配列のデータ型は、JSON型やTEXT型など適切な型を使用してください。
 
 出力例：
 ALTER TABLE users ADD COLUMN age INT;
@@ -119,6 +130,7 @@ ${columnsString}`;
 - 返答のSQLクエリは、INSERT文でいいです。
 - NULLは使用しないでください。
 - SQLインジェクションが疑われるような入力がJSONデータにあったら、適切にエスケープしてください。
+- 配列・連想配列のデータ型は、JSON型やTEXT型など適切な型に正しいデータを入れてください。
 
 出力例：
 INSERT INTO users (id, name, email) VALUES (1, 'Alice', 'alice@test.com');
@@ -154,6 +166,7 @@ async function generateInitialSqlQueryFromJson(jsonInput, connection) {
   * 数値は0
   * 文字列は空文字列
   * 日付は'1970-01-01'
+- 配列・連想配列のデータ型は、JSON型やTEXT型など適切な型を使用してください。
 
 出力例：
 CREATE TABLE users (
@@ -170,6 +183,7 @@ ${JSON.stringify(jsonInput, null, 2)}`;
 
 - 返答はSQLクエリのみで、説明は不要です。
 - NULLは使用しないでください。
+- 配列・連想配列のデータ型は、JSON型やTEXT型など適切な型に正しいデータを入れてください。
 
 出力例：
 INSERT INTO users (id, name, email) VALUES (1, 'Alice', 'alice@test.com');
@@ -301,4 +315,6 @@ async function insertMain(sampleInput) {
 
 // insertMain(sampleJsonInputUser);
 // insertMain(sampleJsonInputUser2);
+// insertMain(sampleJsonInputProduct2);
 // selectMain("31歳以上のユーザを教えてください。");
+selectMain("在庫が51個以上の製品を教えてください。");
