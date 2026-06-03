@@ -1,0 +1,18 @@
+{
+  "name": "generativeui",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "mysql2": "^3.22.4",
+    "node-sql-parser": "^5.4.0",
+    "openai": "^6.41.0"
+  }
+}
