@@ -299,5 +299,6 @@ async function insertMain(sampleInput) {
   }
 }
 
-// insertMain(sampleJsonInputProduct);
-selectMain("31歳以上のユーザを教えてください。");
+// insertMain(sampleJsonInputUser);
+// insertMain(sampleJsonInputUser2);
+// selectMain("31歳以上のユーザを教えてください。");
